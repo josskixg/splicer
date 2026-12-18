@@ -34,4 +34,4 @@ Identitas visual utamanya (**"Sheared S + Center Splicer Slash"**) terdiri dari 
 - `splicer-wordmark.svg` — Custom geometric vector wordmark mandiri.
 - `concepts/` — Arsip ketiga eksplorasi konsep (`A: Sheared S`, `B: Detour Rail`, `C: Dual Blades`) beserta `concept-sheet.png`.
 - `exports/` — Varian otomatis satu warna (hitam, putih, `#00E5FF` mono), `favicon.ico`, `site.webmanifest`, serta ekspor PNG multi-ukuran.
-- `renders/` — Pratinjau PNG resolusi tinggi (`splicer-app-icon.png`, `splicer-lockup-dark.png`).
+- `renders/` — Pratinjau PNG resolusi tinggi (`splicer-app-icon.png`, `splicer-lockup-dark.png`, `splicer-social-preview.png` `1280×640`).

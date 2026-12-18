@@ -1,0 +1,56 @@
+name: Splicer CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Static Invariants, JVM Tests & Debug Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check AGENTS.md 350-line and color invariants
+        shell: bash
+        run: |
+          over=0
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              gradlew|*.png|*.ico|*.jar|*.jks|*.keystore|*.apk) continue ;;
+            esac
+            lines=$(wc -l < "$f")
+            if [ "$lines" -gt 350 ]; then
+              echo "OVER 350 LINES ($lines): $f"
+              over=$((over + 1))
+            fi
+          done < <(git ls-files -z)
+          [ "$over" -eq 0 ]
+
+          hits=$(grep -rn 'Color(0x' app/src/main/java --exclude='Theme.kt' || true)
+          if [ -n "$hits" ]; then
+            echo "Hardcoded Color(0x...) found outside Theme.kt:"
+            echo "$hits"
+            exit 1
+          fi
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Accept Android SDK & NDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests & build debug APK (C++20 NDK)
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleDebug --no-daemon

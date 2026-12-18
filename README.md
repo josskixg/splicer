@@ -11,6 +11,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/josskixg/splicer/actions/workflows/ci.yml"><img src="https://github.com/josskixg/splicer/actions/workflows/ci.yml/badge.svg" alt="Splicer CI" /></a>
+  <img src="https://img.shields.io/badge/License-MIT-F0F6FC?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/Package-dev.splicer.josjis-2EE59D?style=flat-square" alt="Package" />
   <img src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin 2.0.21" />
   <img src="https://img.shields.io/badge/Native-C%2B%2B20%20NDK-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++20 NDK" />
