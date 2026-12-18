@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hud_telemetry_box",
+    "name": "HUD Telemetry Box",
+    "targetPackage": "dev.splicer.josjis",
+    "description": "Emits diagnostic moddraw rect, circle, and label primitives to OverlayFrameQueue.",
+    "code": "moddraw.clear();\nmoddraw.rect(20, 20, 260, 96, colors.CYAN);\nmoddraw.circle(140, 58, 16, colors.AMBER);\nmoddraw.text(32, 52, \"SPLICER TELEMETRY\", colors.WHITE);\nconsole.log(\"Flushed \" + moddraw.flush().length + \" primitives\");"
+  },
+  {
+    "id": "il2cpp_w2s_probe",
+    "name": "IL2CPP W2S Projection Probe",
+    "targetPackage": "com.unity.sample",
+    "description": "Tests Il2CppBridge.worldToScreen4x4 with a column-major identity-scale 4x4 matrix.",
+    "code": "const mat = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,5,1];\nconst pt = Il2CppBridge.worldToScreen4x4(mat, { x: 1, y: 0.5, z: 2 }, { width: 1080, height: 2400 }, false);\nconsole.log(\"W2S=\" + json.encode(pt));"
+  },
+  {
+    "id": "r2_module_translator",
+    "name": "Radare2 MCP Command Translator",
+    "targetPackage": "dev.splicer.josjis",
+    "description": "Translates r2 commands (iM and /x AOB scan) into Splicer MCP JSON-RPC calls.",
+    "code": "const mapsReq = r2.translateToMcp(\"iM\");\nconst aobReq = r2.translateToMcp(\"/x FD 7B ?? A9\");\nconsole.log(\"maps=\" + json.encode(mapsReq));\nconsole.log(\"aob=\" + json.encode(aobReq));"
+  },
+  {
+    "id": "bus_priority_chain",
+    "name": "Unified Bus Priority Chain",
+    "targetPackage": "dev.splicer.josjis",
+    "description": "Attaches two prioritized handlers to Splicer.bus and runs deterministic dispatch.",
+    "code": "Splicer.bus.attach(\"javax.net.ssl.X509TrustManager.checkServerTrusted\", \"audit_guard\", { onEnter(ctx) { console.log(\"p10 guard\"); } }, 10);\nSplicer.bus.attach(\"javax.net.ssl.X509TrustManager.checkServerTrusted\", \"telemetry_tap\", { onLeave(ctx) { console.log(\"p50 tap\"); } }, 50);\nconst res = Splicer.bus.dispatch(\"javax.net.ssl.X509TrustManager.checkServerTrusted\", [\"cert\"], () => \"trusted\");\nconsole.log(\"dispatch=\" + res);"
+  }
+]

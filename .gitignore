@@ -1,0 +1,28 @@
+# Gradle, Kotlin & Android build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+app/.cxx/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local machine paths & IDE files
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Production signing keystores (never commit private keys)
+keystore/
+*.jks
+*.keystore
+
+# Local operator prompt & scratch planning docs
+gemini.md
+GEMINI.md
+PLAN.md

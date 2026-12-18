@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="384"
+    android:viewportHeight="384">
+    <group
+        android:pivotX="192"
+        android:pivotY="192"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
+        <!-- Upper execution arm (Splice Cyan) -->
+        <path
+            android:fillColor="#00E5FF"
+            android:pathData="M138,86 L266,86 L232,120 L152,120 L142,130 L142,144 L208,144 L174,178 L130,178 L108,156 L108,116 Z" />
+        <!-- Center 45-deg Splicer Slash (Pure Signal) -->
+        <path
+            android:fillColor="#F0F6FC"
+            android:pathData="M92,280 L280,92 L292,92 L292,104 L104,292 L92,292 Z" />
+        <!-- Lower spliced arm (Laser Amber) -->
+        <path
+            android:fillColor="#FFB020"
+            android:pathData="M246,298 L118,298 L152,264 L232,264 L242,254 L242,240 L176,240 L210,206 L254,206 L276,228 L276,268 Z" />
+    </group>
+</vector>

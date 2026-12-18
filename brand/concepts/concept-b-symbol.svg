@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Splicer Detour Rail concept</title>
+  <path fill="#000000" d="M 48 20 L 84 20 L 84 96 L 48 96 Z"/>
+  <path fill="#000000" d="M 48 160 L 84 160 L 84 236 L 48 236 Z"/>
+  <path fill="#000000" d="M 100 60 L 144 60 L 212 128 L 144 196 L 100 196 L 100 160 L 129 160 L 161 128 L 129 96 L 100 96 Z"/>
+  <path fill="#000000" d="M 48 128 L 66 110 L 84 128 L 66 146 Z"/>
+</svg>
